@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Simran 💗</title>
+<style>
+body {
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+  text-align:center;
+}
+
+.container {
+  max-width:600px;
+  animation: fadeIn 0.8s ease;
+}
+
+h1 {
+  font-size:2.8rem;
+  text-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+
+p {
+  font-size:1.2rem;
+  margin:20px 0;
+}
+
+button {
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.yes {
+  background:white;
+  color:#ff4e7a;
+}
+
+.no {
+  background:#ff4e7a;
+  color:white;
+}
+
+button:hover {
+  transform:scale(1.1);
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+/* Floating Hearts */
+.heart {
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:white;
+  transform:rotate(45deg);
+  animation: float 6s infinite;
+  opacity:0.7;
+}
+
+.heart::before,
+.heart::after {
+  content:'';
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:white;
+  border-radius:50%;
+}
+
+.heart::before { top:-10px; left:0; }
+.heart::after { left:-10px; top:0; }
+
+@keyframes float {
+  0% {bottom:-10px;}
+  100% {bottom:110%;}
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="main">
+  <h1>Simran 💖</h1>
+  <p>I made something just for you.</p>
+  <button class="yes" onclick="next(1)">Start 💌</button>
+</div>
+
+<script>
+
+function next(step){
+
+  if(step === 1){
+    page(`
+      <h1>Simran…</h1>
+      <p>How much do you think you impact my life?</p>
+      <button class="yes" onclick="next(2)">More than you show 💫</button>
+      <button class="no" onclick="wrong()">Not that much 😅</button>
+    `);
+  }
+
+  else if(step === 2){
+    page(`
+      <h1>Be honest 😌</h1>
+      <p>Do you even realize how special you are?</p>
+      <button class="yes" onclick="next(3)">I kinda do ✨</button>
+      <button class="no" onclick="wrong()">Not really 🤷‍♀️</button>
+    `);
+  }
+
+  else if(step === 3){
+    page(`
+      <h1>About me now 👀</h1>
+      <p>What do you think I admire most about you?</p>
+      <button class="yes" onclick="next(4)">My smile 💕</button>
+      <button class="yes" onclick="next(4)">My personality 🌸</button>
+      <button class="yes" onclick="next(4)">Everything honestly 😭</button>
+    `);
+  }
+
+  else if(step === 4){
+    page(`
+      <h1>Important Question 😏</h1>
+      <p>Should you ever doubt how much you mean to me?</p>
+      <button class="yes" onclick="wrong()">Maybe sometimes 🤔</button>
+      <button class="yes" onclick="next(5)">Never. Not even once 💗</button>
+    `);
+  }
+
+  else if(step === 5){
+    page(`
+      <h1>Final One 💖</h1>
+      <p>Are you ready to accept how important you are?</p>
+      <button class="yes" onclick="next(6)">Okay fine 😌</button>
+      <button class="no" onclick="wrong()">No 😤</button>
+    `);
+  }
+
+  else if(step === 6){
+    page(`
+      <h1>For Simran 🌸</h1>
+      <p>
+      Simran, you don’t even see it half the time —  
+      the way your presence shifts my entire mood,  
+      the way your laugh stays in my head longer than it should,  
+      the way you somehow manage to be both chaos and comfort at the same time.  
+      You impact my life more than you’ll probably ever admit.  
+      And I just needed you to know that you matter. A lot.  
+      </p>
+      <h2>— From your bestieee 💌</h2>
+    `);
+    hearts();
+  }
+
+}
+
+function wrong(){
+  page(`
+    <h1>Hmm 🤨</h1>
+    <p>That answer doesn't feel right… try again, Simran 😌</p>
+    <button class="yes" onclick="next(1)">Restart 💞</button>
+  `);
+}
+
+function page(content){
+  document.body.innerHTML = `<div class="container">${content}</div>`;
+}
+
+function hearts(){
+  setInterval(()=>{
+    let h = document.createElement("div");
+    h.classList.add("heart");
+    h.style.left = Math.random()*100 + "vw";
+    h.style.animationDuration = (Math.random()*3+3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+
+</script>
+
+</body>
+</html>
